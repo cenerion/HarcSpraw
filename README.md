@@ -21,4 +21,11 @@ Zdobyte sprawności znajdują się na osobnej liście, gdzie można zobaczyć ja
 
 ## Mockup
 ![mockup of application](mockup.png)
+## Model danych
+![mockup of application](data-model.png)
 
+- Sprawność: zawiera stałe dane sprawności. 
+- Zadanie: zostało wydzielone do osobnej tabeli ponieważ jedna sprawność posiada kilka zadań, ale ich liczba jest różna w zależności od sprawności, więc nie mogły być jako pola w tabeli Sprawność
+- Próba: dane rozpoczętej próby. Odnosi się do szczegółów sprawności.
+- Zadanie w próbie: Odnosi się do próby i zadania którego dotyczy
+- Załączniki: W zadaniu może być wiele załączników
