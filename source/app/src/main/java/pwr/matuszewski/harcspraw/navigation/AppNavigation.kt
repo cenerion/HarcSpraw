@@ -8,25 +8,33 @@ import kotlinx.serialization.Serializable
 import pwr.matuszewski.harcspraw.views.BadgeDetailsView
 import pwr.matuszewski.harcspraw.views.MainScreen
 import pwr.matuszewski.harcspraw.views.ObtainedBadgeDetailsView
+import pwr.matuszewski.harcspraw.views.StartChallangeView
 
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
     NavHost(
         navController = navController,
-        startDestination = MainScreen
+        startDestination = Routes.MainScreen
     ) {
-        composable<MainScreen> { MainScreen(navController)}
-        composable<BadgeDetails> {BadgeDetailsView(navController)}
-        composable<ObtainedBadgeDetails> { ObtainedBadgeDetailsView() }
+        composable<Routes.MainScreen> { MainScreen(navController)}
+        composable<Routes.BadgeDetails> {BadgeDetailsView(navController)}
+        composable<Routes.ObtainedBadgeDetails> { ObtainedBadgeDetailsView() }
+        composable<Routes.StartChallange> { StartChallangeView() }
     }
 }
 
+object Routes {
+    @Serializable
+    object MainScreen
 
-@Serializable
-object MainScreen
-@Serializable
-object BadgeDetails
+    @Serializable
+    object BadgeDetails
 
-@Serializable
-object ObtainedBadgeDetails
+    @Serializable
+    object ObtainedBadgeDetails
+
+    @Serializable
+    object StartChallange
+
+}
