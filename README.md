@@ -105,5 +105,45 @@ Do każdego wykonywanego zadania można załączyć różne media. Mogą to być
 | Lat            | Szerokość geograficzna                                         | Double                        | -               |       |
 | Lon            | Długość geograficzna                                           | Double                        | -               |       |
 
-# Opisy Modeli
-...
+# View Modele
+### DostepneSprawnosciViewModel
+* Dostępne Sprawności + Filtry
+Dla ekranu Dostępne sprawności
+Pobiera dane z tabel Sprawność, Poziom, Kategoria
+Zawiera stan wyszukiwania i filtrów listy sprawności
+Akcje: zmiana wyszukiwania, zapis i wyczyszczenie filtrów, otwarcie sprawności
+### ProbyViewModel
+* Aktywne próby + Posiadane sprawności
+Dla ekranów Aktywne próby i Posiadane sprawności
+Pobiera dane z tabel Próba, Zadanie, Poziom, Sprawność
+Zawiera stan sortowania listy aktywnych prób
+Akcje: zmiana sortowania, otwarcie próby, otwarcie sprawności
+### SprawnoscViewModel
+* Szczegóły sprawności (dostępnej i zdobytej)
+Dla ekranu Szczegóły sprawności
+Pobiera dane z tabel Sprawność, Kategoria, Poziom, Opis Zadania, Próba, Zadanie, Plik
+Zapisuje w tabelach Próba, Zadanie (start próby tworzy próbę i rekordy zadań jej poziomu)
+Zawiera stan wybranego poziomu i wybranego terminu próby
+Akcje: wybór poziomu, wybór terminu, rozpoczęcie próby, przejście do trwającej próby, otwarcie zadania, otwarcie plików próby
+### ProbaViewModel
+* Próba w toku + Gratulacje
+Dla ekranów Próba i Gratulacje
+Pobiera dane z tabel Próba, Poziom, Sprawność, Zadanie, Opis Zadania, Plik
+Zapisuje w tabelach Próba (status i data zakończenia przy ukończeniu lub porzuceniu)
+Zawiera stan dialogu porzucenia próby i wyświetlania gratulacji
+Akcje: otwarcie zadania, zakończenie próby, porzucenie próby, udostępnienie karty sprawności
+### ZadanieViewModel
+* Zadanie + Dodaj załącznik + Podgląd załącznika + Mapa
+Dla ekranu Zadanie i ekranów z nim powiązanych: Podgląd załącznika, Mapa (panel Dodaj załącznik należy do ekranu Zadanie)
+Pobiera dane z tabel Zadanie, Opis Zadania, Plik
+Zapisuje w tabelach Zadanie (notatka, data ukończenia), Plik (dodanie i usunięcie pliku)
+Zawiera stan edytowanej notatki, panelu dodawania załącznika, wybranego pliku i zapisu lokalizacji
+Akcje: oznaczenie zadania jako wykonanego i cofnięcie, zmiana notatki, dodanie zdjęcia, filmu, pliku z galerii lub dokumentu, usunięcie pliku, wybór pliku w podglądzie, otwarcie mapy
+### PlikiProbyViewModel
+* Przeglądanie plików próby
+Dla ekranu Przeglądanie plików
+Pobiera dane z tabel Plik, Zadanie, Opis Zadania
+Zawiera stan filtru typu plików
+Akcje: zmiana filtru, otwarcie pliku
+
+---
